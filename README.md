@@ -5,7 +5,7 @@ Two skills for taking a customer conversation to an implementation plan. Use the
 | Skill | Input | Output |
 | --- | --- | --- |
 | [meeting-notes](skills/meeting-notes/SKILL.md) | Transcript, recording or Wispr Flow link | Decisions, actions by owner, proposed stories and linked issues |
-| [plan-feature](skills/plan-feature/SKILL.md) | User story or issue and the project source | One implementation plan with affected paths, dependencies and a check for each acceptance criterion |
+| [plan-feature](skills/plan-feature/SKILL.md) | User story or issue and the project source | A [diagram-first plan](skills/plan-feature/references/feature-plan.md) with acceptance checks and a final documentation review |
 
 ## Install
 

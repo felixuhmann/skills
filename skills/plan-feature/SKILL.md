@@ -1,43 +1,46 @@
 ---
 name: plan-feature
-description: Turn an approved user story, requirement or issue into an implementation plan tied to the existing code, with a check for each acceptance criterion. Use when planning a feature, scoping a PR or breaking down a larger change before coding.
+description: Turn a user story or issue into a diagram-first implementation plan with affected paths, acceptance checks and a final documentation review. Use when planning a feature, scoping a PR or splitting a larger change before coding.
 disable-model-invocation: true
 ---
 
 # Plan a feature
 
-Write one plan that another engineer can pick up in a fresh worktree. Keep it on the issue. Stop before implementation.
+Write one [diagram-first plan](references/feature-plan.md) on the issue. Stop before implementation. Keep proposed behavior in the plan until the code exists.
 
-## Establish the behavior
+## Trace the change
 
-Read the story, linked decisions, issue discussion and existing plan. Treat approved requirements as the source of product behavior. A meeting suggestion can explain a decision without expanding scope.
+- Read the approved story, decisions and issue discussion. Check the base branch and prerequisite PRs.
+- Follow one real action through the code, tests and verification skill. Find reusable components, library features and public interfaces.
+- Search existing documentation for the feature, old names, routes, commands and related diagrams. Collect the paths for the final step.
+- Resolve ambiguity with a concrete counterexample. Ask the most consequential question first, recommend an answer and mark unresolved scope as proposed.
 
-Describe what the user can do today, what should change and what must keep working. Find a concrete example that would distinguish two plausible interpretations. If the answer changes the plan, ask the most consequential question first and recommend an answer. Continue with independent parts. Label any unapproved plan as a proposal.
+## Draw first
 
-## Walk the existing path
+After the story ID and title, open with the proposed behavior in Mermaid. Label what changes and what stays the same. Use the smallest diagram that answers the reviewer's question.
 
-Trace one real user action from its entry point to its observable outcome. Read the relevant code, tests, architecture rules and project verification skill. Check the target branch and any prerequisite PRs.
+| Question | View |
+| --- | --- |
+| Which path does the user take? | Flowchart |
+| What happens first, fails or retries? | Sequence diagram |
+| Which transitions are allowed? | State diagram |
+| Who owns the data? | Entity relationship or module diagram |
 
-- Find the closest working example. Check shared components, installed libraries and public module interfaces before proposing new code.
-- Name the files and interfaces that need to change, what each owns and what can stay private. Distinguish proposed paths from existing ones.
-- Call out migrations, permissions, concurrent writes and failure recovery where they affect the outcome. If the code is unavailable, state what remains unverified.
+When alternatives matter, sketch them against the same example and state the trade-off in one sentence. Use short labels, tables and checklists. Skip prose that repeats the diagram.
 
-## Choose the smallest useful change
+## Order the work
 
-Start with the narrowest end-to-end behavior someone can demonstrate. Add the remaining cases in dependency order. Keep a single PR when the change is cohesive. Split only where each part can be reviewed and verified independently. State the base and dependency for each part.
+1. **Scope.** State the outcome, exclusions, base and dependencies. Split PRs only where each can be verified independently.
+2. **Changes.** Order demonstrable slices by dependency. Name affected paths, public interfaces, existing behavior to reuse and any proposed files. Flag migration, concurrency or recovery risks where relevant.
+3. **Verification.** Map each criterion to a starting state, action, independent expected result and proof. Include an unchanged case, actual project commands, the verification skill and reviewer evidence. Mark unverified assumptions. Replace the example paths and commands with those found in the project.
 
-Use a Mermaid flowchart for a branching user journey or a sequence diagram when the order of calls matters. Keep proposals in the issue. Include a task to update the user flow beside the story or the technical diagram in `docs/architecture/` when the change lands. Skip diagrams that repeat the prose.
+Update the existing issue plan when authorized. Preserve completed items and human edits. Otherwise return the proposed plan. Keep it ready for `/poteto-mode` in a fresh worktree without creating per-step files.
 
-## Make the plan testable
+## End every implementation with a documentation check
 
-For each acceptance criterion, specify the starting state, action, observable result and the check that proves it. Derive the expected value independently of the implementation. Include a nearby case that should remain unchanged.
+Make this the final checklist in every planned PR. The implementer completes it after verifying the change, before marking the PR ready.
 
-> A registration request succeeds but the browser loses the response. Drop the response **after** the database write, retry, then sign in. Verify that exactly one account exists. Dropping the request before the write exercises a different failure.
-
-Use the repository's actual check commands and feature verification skill. Say when a changed journey requires updating the verifier. Specify the screenshot, short recording or persisted result a reviewer should inspect. Distinguish planned checks from results already observed.
-
-## Leave one plan
-
-Update the existing implementation plan on the issue when authorized. Preserve unrelated text, completed work and human decisions. Otherwise return the proposed issue text. Avoid separate Markdown files for individual tasks.
-
-Lead with the story ID, expected behavior and exclusions. Follow with the ordered changes, affected paths, checks and any unresolved decisions. For larger features, the resulting issue should be enough input for PStack's `/poteto-mode` in a fresh worktree.
+- [ ] Compare the final diff and observed behavior with **all existing documentation**. Recheck the paths named in the plan and search for other references to changed behavior.
+- [ ] Update every affected document in the same PR. Lead with diagrams. Keep user flows beside stories and technical diagrams in `docs/architecture/`. Refresh usage examples, setup instructions, API contracts and the feature map wherever affected. Include `/maintain-verification-skill` when the verification workflow changes and PStack is available.
+- [ ] Preserve meeting history and approved intent. If the code contradicts an approved requirement, resolve the mismatch before closing. Never rewrite the requirement to justify a regression.
+- [ ] Render changed diagrams, check links and examples, run available documentation checks and rerun affected verification. Record the evidence or explain why no edits were needed. Unresolved drift or missing verification blocks completion.
