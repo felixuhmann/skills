@@ -1,6 +1,7 @@
 ---
 name: plan-feature
 description: Turn an approved user story, requirement or issue into an implementation plan tied to the existing code, with a check for each acceptance criterion. Use when planning a feature, scoping a PR or breaking down a larger change before coding.
+disable-model-invocation: true
 ---
 
 # Plan a feature

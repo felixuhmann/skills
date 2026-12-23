@@ -1,6 +1,7 @@
 ---
 name: meeting-notes
 description: Turn a meeting transcript, recording or Wispr Flow link into project notes, per-person actions, proposed user stories and linked issues. Use after a customer call, requirements workshop or team meeting.
+disable-model-invocation: true
 ---
 
 # Meeting notes
@@ -41,4 +42,4 @@ For a notes-only request, stop here. Otherwise compare each agreed product chang
 2. If a meeting contradicts an approved requirement, show both versions and identify the decision needed. Leave disputed behavior out of implementation scope.
 3. When authorized, update the matching issue or create one per independently deliverable change. Keep existing plans, checklists and human edits. Link the story, issue and meeting wherever visibility permits. Verify the resulting links. Without tracker access or permission, return issue drafts.
 
-Report what changed, outstanding decisions and who owns them. Hand approved stories to `plan-feature`. Skip product work entirely when the meeting produced only action items.
+Report what changed, outstanding decisions and who owns them. Suggest `plan-feature` for approved stories. Run it only when the user explicitly requests it. Skip product work entirely when the meeting produced only action items.

@@ -19,11 +19,13 @@ Select the skills and agents you use. Meeting integrations and tracker access ar
 
 ## Try it
 
-> Use meeting-notes on today's booking call. Update the existing story and draft the issue changes here.
+Invoke each skill explicitly. Use `$meeting-notes` and `$plan-feature` in Codex, or `/meeting-notes` and `/plan-feature` in Claude Code.
+
+> Use `$meeting-notes` on today's booking call. Update the existing story and draft the issue changes here.
 
 Suppose the team considered a ten-minute cancellation grace period, then decided to keep the original cutoff. The notes preserve that decision. The story records what happens when someone taps Cancel twice.
 
-> Use plan-feature on the approved cancellation story. Check how the app releases seats and plan a fix for repeated taps.
+> Use `$plan-feature` on the approved cancellation story. Check how the app releases seats and plan a fix for repeated taps.
 
 The plan identifies where a seat is released and how to prove a retry releases it only once. The existing cutoff becomes a regression check.
 
